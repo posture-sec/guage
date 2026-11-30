@@ -31,6 +31,7 @@ guage/
     {check,audit,version}.go              # P0 commands: flags, account validation, policy load (2.9)
     cli_test.go                           # in-process CLI tests: check, audit, JSON output, failure modes
     concurrency_flag_test.go              # check concurrency bounds and observed in-flight account reads (7.39)
+    coordinator_test.go                   # check and audit end-to-end tests for multisig coordinator rules and facts (5.12)
     endpoint_flag_test.go                 # duplicate endpoint credential redaction (7.83)
     format.go                             # shared format rejection message (7.40)
     format_flag_test.go                   # shared check and audit format rejection (7.40)
@@ -50,6 +51,7 @@ guage/
       facts_nil_test.go                   # null and zero fact blocks on the wire, with round trips
       finding_json_test.go                # exact seven Finding JSON keys without omitempty (7.62)
       {facts_identity,facts_declared}_test.go # network verdict without passphrase guard and typed DeclaredFacts.Role (7.57, 7.58)
+      coordinator_test.go                 # multisig coordinator entry lookup precedence/aliases and JSON facts (5.12)
       severity_bounds_test.go             # valid severities, marshal refusal and invalid-severity sort order
     strkey/
       {address,checksum,seed}.go           # SEP-23 classify, CRC16 and seed detection (2.2)
@@ -63,7 +65,7 @@ guage/
       minsigners_test.go                  # MinSigners early returns against boundary signers (7.52)
       zero_weight_test.go                 # weight filter at every tier against lone and mixed signers (7.53)
     sanitize/
-      {text,domain,markdown}.go            # output and domain handling (2.5, 5.3)
+      {text,domain,markdown,coordinator}.go # output, domain handling and base64 coordinator normalization (2.5, 5.3, 5.12)
       {sanitize_test,fuzz_test}.go         # injection classes, IDN, fencing; FuzzText and FuzzFenced
       {zero_width,tag_block,c1}_test.go    # per-rune boundaries of the dropped sets (7.23, 7.24, 7.25)
       {zero_width,tag_block,c1}_test.go    # per-rune boundaries of the dropped sets (7.23, 7.24, 7.25)
@@ -71,10 +73,12 @@ guage/
       osc_test.go                          # hyperlink escapes consumed whole, URL included (7.43)
       bidi_test.go                         # per-rune bidi overrides and isolate controls table (7.46)
       domain_test.go                       # IDN home domain matrix and punycode semantics (7.47)
+      coordinator_test.go                  # NormalizeDomain and DecodeB64Domain unit and hostile-shape tests (5.12)
     policy/
       {config,expectations,accept}.go      # policy declarations, no decoding or acceptance logic
       {decode,validate,roles}.go           # strict loading, rejection kinds, network passphrases and the Appendix A role floors (2.4, 3.4)
       config_test.go                       # loader tests, including that the shipped example policy loads (2.4)
+      coordinator_test.go                  # coordinator policy field loading, normalization and ErrCoordinator validation tests (5.12)
       {endpoint_shape,syntax_position,empty_policy}_test.go # load boundary cases for base URLs, parse positions and empty declarations (7.65 to 7.67)
       {accept,roles,roles_keys,roles_mutation,seed_shape,home_domain}_test.go # acceptance refusals, 16x5 role-floor table, seed shape rejection, SEP-1 home domain labels and isolation (3.4, 7.54 to 7.56, 7.63, 7.64)
       example_seed_test.go                 # scans the shipped example and policy fixtures for seed-shaped tokens (7.81)
@@ -94,6 +98,7 @@ guage/
       {rules,account,signers,thresholds,flags,identity}.go # registry and pure rule boundaries; identity and signers read the two role expectations 3.4 defines (3.1 to 3.5 done)
       facts.go                            # rules.Facts: the observations of one context, in the same pure shape as a rule and returning no finding (3.7)
       {rules,identity,signers,thresholds,facts}_test.go # positive and negative cases, guard proofs, a captured account and the two kinds of absence (3.1 to 3.7)
+      coordinator_test.go                 # positive, negative, alias, opt-out, hostile and D-17 role tests for id-multisig-coordinator-unexpected (5.12)
       purity_test.go                      # Evaluate, Facts and every rule leave a deep-copied Context unchanged, and a second Evaluate gives the same findings (7.8)
       finding_ruleid_test.go              # one firing context per registered rule; every finding's RuleID equals its registry ID (7.9)
       arithmetic_guard_test.go            # go/ast guard: no weight sum, 20 cap or stray Weight-vs-0 filter in a rule; allowlist and delegation sites pinned (7.32)
@@ -106,6 +111,7 @@ guage/
       schema_version_test.go              # strict v1 envelope decode and unknown-key refusal (7.79)
       partial_test.go                     # normal, missing and skipped accounts in one report (7.80)
       {limits,empty,nil_facts}_test.go    # golden-free contracts: limits footer last and a JSON key, the empty report in both formats, nil and empty fact blocks (7.14 to 7.16)
+      coordinator_test.go                 # observed and declared coordinator rendering and hostile control stripping across all formats (5.12)
     run/
       {run,check,audit}.go                 # P0 orchestration: passphrase, bounded fetch, identity fetch, role severity, accepts, the fact block and `HasPolicy` (2.8, 3.4, 3.5, 3.7)
       compare.go                          # multi-endpoint orchestration: connect every endpoint, cross-read, src-disagreement, the 5-endpoint cap (5.1)
@@ -117,15 +123,19 @@ guage/
       first_error_test.go                 # two ordered concurrent read failures: the first, with its account ID, wins and a queued account is never read (7.34)
       stage_cancel_test.go                # a context that ends between stages returns no report and builds no identity fetcher (7.35)
       {identity_lazy,panic_containment,semaphore_peak}_test.go # lazy identity fetcher, panic containment, and concurrency limit peak (7.59 to 7.61)
+      coordinator_scenario_test.go        # golden scenario tests and matched/empty opt-out checks for multisig coordinator entries (5.12)
 
   testdata/
     horizon/README.md                     # provenance of every file: which five are testnet captures, which seven are built, and how (0.6, 3.6)
     horizon/{root-testnet,1-default,7-extra-signer,8-clawback-undeclared,10-not-found}.json  # captures (0.6)
     horizon/{2-master-zero,3-unreachable-high,4-thresholds-out-of-order,5-hashx-signer-at-medium,6-preauth-signer-only,9-home-domain-present,12-hostile-home-domain}.json  # built for Appendix B (3.6)
     horizon/16-endpoint-disagrees.json    # built: 1-default with two fields changed, the second endpoint of the src-disagreement CLI tests (5.1)
+    horizon/17-coordinator-entry.json     # captured (mainnet ledger 65282653): copied byte-for-byte from stellar-account-fixtures coordinator-data-entry (5.12)
+    horizon/18-coordinator-mismatch.json  # built: 17-coordinator-entry with config.multisig.coordinator replaced by other.coordinator.example (5.12)
     policy/.gitkeep                       # still empty: a scenario declares its policy as `policy.Account` values in `internal/run/scenarios_test.go`, and acceptance and role cases are inline TOML in `internal/policy`
     golden/{sample.text,sample.json}.golden # regenerated only with `-update` and reviewed (2.6)
     golden/<scenario>.{text,json}.golden  # one pair per Appendix B case, 36 files, compared by `internal/run/scenarios_test.go` (3.6, 3.7)
+    golden/{17-coordinator-undeclared,18-coordinator-mismatch}.{text,json,markdown}.golden # scenario goldens for task 5.12
     golden/schema-v1.json                # strict-decode fixture for the versioned JSON envelope, not renderer output (7.79)
 
   docs/

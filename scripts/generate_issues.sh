@@ -126,6 +126,7 @@ backlog() {
     '5.6	type: feature	area: sep1	feat(sep1): SEP-29 memo-required check for merchants' \
     '5.7	type: test	area: source	test(perf): rate-limit and many-account load checks' \
     '5.8	type: docs	area: docs	docs(site): documentation site separate from the README' \
+    '5.12	type: feature	area: rules	feat(rules): multisig coordinator data-entry policy check' \
     '6.1	type: docs	area: docs	docs: align every document with v0.2 behavior' \
     '6.2	type: tooling	area: ci	ci(release): tag v0.2.0 with attestation' \
     '6.3	type: research	area: rules	docs(triage): review external false-positive reports' \
