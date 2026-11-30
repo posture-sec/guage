@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-11-30T19:13Z (feat: land task 5.12 multisig coordinator check on main after rebasing the five-commit stack)
+Last updated: 2026-11-30T19:48Z (docs: regenerate README metrics and badges, and correct the site's rule-count heading)
 Roadmap version: 3
 
 This file is the single source of truth for remaining work. It is read before every task and updated after every change.
@@ -367,6 +367,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-11-30 | Docs sync after task 5.12 merged: `scripts/sync_readme.py` regenerated the README metrics block and the two count badges, which had stayed at 17 rules and 369 tests while `main` carried 18 and 381, and the overview heading on `site/index.html` now reads "Eighteen rules" instead of "Sixteen". No code, no test and no rule changed in this pull request. | 5.12 |
 | 2026-11-30 | Task 5.12 lands on `main`: the five coordinator commits were rebased from `feat/5.12-coordinator-docs-site` onto `cad41dd`, dropping `88ee828` because it is the pre-squash copy of the `--fail-on info` change that `main` already carries. Every doc conflict `git merge-tree` reported came from that duplicate base and none survived the rebase, and no code changed in the move. | 5.12 |
 | 2026-11-28 | docs(site): update all static site pages (`site/*.html`), `README.md` rule prose, `ARCHITECTURE_ESSENTIALS.md`, and `PRD.md` for 18 live rules and the `coordinator` policy key / fact line. | 5.12 |
 | 2026-11-28 | feat(rules,report,run): implement `id-multisig-coordinator-unexpected` (18th rule, WARN across all roles per D-17), render `CoordinatorFact` and `Declared.Coordinator` in text/JSON/markdown reports, update `schema-v1.json` and fixtures `17`/`18` with scenario goldens, and tick task 5.12. | 5.12 |
