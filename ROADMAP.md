@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-11-28T13:22Z (docs(site): update site pages, README rule table, ARCHITECTURE_ESSENTIALS, and PRD.md for 18 rules)
+Last updated: 2026-11-30T19:13Z (feat: land task 5.12 multisig coordinator check on main after rebasing the five-commit stack)
 Roadmap version: 3
 
 This file is the single source of truth for remaining work. It is read before every task and updated after every change.
@@ -367,6 +367,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-11-30 | Task 5.12 lands on `main`: the five coordinator commits were rebased from `feat/5.12-coordinator-docs-site` onto `cad41dd`, dropping `88ee828` because it is the pre-squash copy of the `--fail-on info` change that `main` already carries. Every doc conflict `git merge-tree` reported came from that duplicate base and none survived the rebase, and no code changed in the move. | 5.12 |
 | 2026-11-28 | docs(site): update all static site pages (`site/*.html`), `README.md` rule prose, `ARCHITECTURE_ESSENTIALS.md`, and `PRD.md` for 18 live rules and the `coordinator` policy key / fact line. | 5.12 |
 | 2026-11-28 | feat(rules,report,run): implement `id-multisig-coordinator-unexpected` (18th rule, WARN across all roles per D-17), render `CoordinatorFact` and `Declared.Coordinator` in text/JSON/markdown reports, update `schema-v1.json` and fixtures `17`/`18` with scenario goldens, and tick task 5.12. | 5.12 |
 | 2026-11-28 | feat(policy): add optional `Account.Coordinator` (`coordinator`) TOML key, `ErrCoordinator` hostname validation, commented example entry in `gauge.example.toml`, and loader tests for task 5.12. | 5.12 partly |
