@@ -214,6 +214,10 @@ backlog() {
     '7.127	type: test	area: policy	test(policy): pin Account.validate boundary behaviour' \
     '7.128	type: test	area: policy	test(policy): pin validRole boundary behaviour' \
     '7.129	type: test	area: policy	test(policy): pin validHomeDomain boundary behaviour' \
+    '7.134	type: test	area: model	test(model): pin HasHomeDomain boundary behaviour' \
+    '7.135	type: test	area: model	test(model): pin MultiSigCoordinatorEntry boundary behaviour' \
+    '7.136	type: test	area: model	test(model): pin MultiSigCoordinator boundary behaviour' \
+    '7.137	type: test	area: model	test(model): pin isCoordinatorAliasKey boundary behaviour' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \
