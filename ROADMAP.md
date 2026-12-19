@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-18T23:59Z (test boundaries: tasks 7.126 to 7.129, PR #417)
+Last updated: 2026-12-19T09:26Z (task 7.132, issue #219)
 Roadmap version: 3
 
 This file is the single source of truth for remaining work. It is read before every task and updated after every change.
@@ -40,7 +40,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 125 | 129 | 96% |
+| 7 (backlog) | Backlog | 126 | 130 | 96% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -356,6 +356,7 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.127** test(policy): pin `Account.validate` boundaries (issue #367). S. Deps: none. Done when: `internal/policy/validate_test.go` drives `validate` with weights and thresholds at -1, 0, 255 and 256, a duplicate signer, an unknown role, an empty id and an empty home domain, asserting the sentinel and the field path, and checks an empty role defaults to `other`.
 - [x] **7.128** test(policy): pin `validRole` boundaries (issue #368). S. Deps: none. Done when: `internal/policy/validate_test.go` accepts the five declared roles and rejects empty, padded, wrong-case and unknown spellings.
 - [x] **7.129** test(policy): pin `validHomeDomain` boundaries (issue #370). S. Deps: none. Done when: `internal/policy/validate_test.go` accepts 253 bytes and a 63-byte label and rejects 254 bytes, a 64-byte label, a single label, a trailing dot, empty and hyphen-edged labels, IP literals, ports, paths, spaces, non-ASCII and underscores.
+- [x] **7.132** feat(ci): `generate_issues.sh --update` rewrites only issues whose task row moved (issue #219). M. Deps: none. Done when: one `gh issue list --json number,title,body,labels` call supplies each issue's title, body and labels; with `--update` an issue whose title, generated labels and row-derived sections (the marker, sections 2, 8 and 9) already match is counted unchanged and gets no PATCH; the dry run prints `would update` only for changed rows and the summary reports created, updated and unchanged; `scripts/test_generate_update.sh` puts a `gh` stub first on `PATH` and asserts one PATCH when one row moved, a surviving hand edit on the unmoved row, and zero PATCH calls on a rerun. (done 2026-12-19: the same test against the previous script records 2 PATCH calls with nothing moved.)
 
 ## 6. Dependency map (critical path)
 
@@ -407,6 +408,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-19 | Task 7.132 (closing #219): `scripts/generate_issues.sh --update` compares each existing issue with what the current row would produce and PATCHes only those whose title, generated labels or row-derived sections changed, so a hand edit elsewhere survives; `scripts/test_generate_update.sh` counts the PATCH calls through a `gh` stub. | 7.132 |
 | 2026-12-18 | Tasks 7.126 to 7.129 (closing #365, #367, #368, #370): `internal/policy/validate_test.go` calls `validEndpoint`, `Account.validate`, `validRole` and `validHomeDomain` directly at their boundaries, so a regression fails a focused test rather than only a loader path. No production code changed; the generator gained the four matching backlog rows. | 7.126, 7.127, 7.128, 7.129 |
 | 2026-12-18 | Tasks 7.123 to 7.125 (close #369, close #371, close #372): added `internal/policy/validate_test.go` pinning boundary behaviour of `validSignerKey`, `validHostRune` and `Acceptance.validate` across valid and rejected inputs. No production code changed. | 7.123, 7.124, 7.125 |
 | 2026-12-18 | Tasks 7.119 to 7.122 (close #373, #374, #377, #379): add focused boundary tests for `validRuleID` and `Acceptable` in `internal/policy/validate_test.go`, `DiffJSON` in `internal/report/diff_test.go`, and `Exit` in `internal/report/exit_test.go`, with matching `backlog()` rows in `scripts/generate_issues.sh`, `project_structure.md` updated for `validate_test.go`, and `go.mod` patch-bumped to Go 1.27.5 (D-10) for stdlib advisories GO-2026-7052, GO-2026-7051, GO-2026-7049 and GO-2026-7038. No production code changed. | 7.119, 7.120, 7.121, 7.122, D-10 |
