@@ -56,6 +56,7 @@ guage/
       coordinator_test.go                 # multisig coordinator entry lookup precedence/aliases and JSON facts (5.12)
       account_test.go                     # HasHomeDomain, coordinator entry, coordinator and alias-key boundaries (7.134 to 7.137)
       severity_bounds_test.go             # valid severities, marshal refusal and invalid-severity sort order
+      severity_boundary_test.go           # String, MarshalJSON, rank and UnmarshalJSON at their boundaries (7.150 to 7.153)
     strkey/
       {address,checksum,seed}.go           # SEP-23 classify, CRC16 and seed detection (2.2)
       {address_test,fuzz_test}.go          # SEP-23 vectors, shape and sentinel tests; FuzzClassify

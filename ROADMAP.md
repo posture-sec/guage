@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-19T18:00Z (merged main into task branch)
+Last updated: 2026-12-22T09:00Z (severity boundary tests)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 144 | 148 | 97% |
+| 7 (backlog) | Backlog | 148 | 152 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -376,6 +376,10 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.147** test(main): pin `parseConcurrency` boundary behaviour at `cmd/stellar-gauge/main.go:113`. S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts invalid and out-of-range values return `(0, false)` and valid values return the count. (done 2026-12-19; issue #315)
 - [x] **7.148** test(main): pin `validFormat` boundary behaviour at `cmd/stellar-gauge/main.go:121`. S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts invalid formats return false and `text`, `json`, `markdown` return true. (done 2026-12-19; issue #316)
 - [x] **7.149** test(main): pin `reportError` boundary behaviour at `cmd/stellar-gauge/main.go:127`. S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts wrapped `run.ErrUsage` returns `model.ExitUsage`, other errors return `model.ExitSource`, and the message is written to stderr. (done 2026-12-19; issue #317)
+- [x] **7.150** test(severity): pin `String` boundary behaviour at `internal/model/severity.go:22`. S. Deps: none. Done when: `internal/model/severity_boundary_test.go` asserts values outside the defined range read `unknown`, never an empty string, and the three names are unchanged. (done 2026-12-22; issue #342)
+- [x] **7.151** test(severity): pin `MarshalJSON` boundary behaviour at `internal/model/severity.go:38`. S. Deps: none. Done when: `internal/model/severity_boundary_test.go` asserts values outside the defined range return an error and no bytes, and valid values write their quoted name. (done 2026-12-22; issue #343)
+- [x] **7.152** test(severity): pin `rank` boundary behaviour at `internal/model/severity.go:45`. S. Deps: none. Done when: `internal/model/severity_boundary_test.go` asserts the zero value ranks 0, values outside the defined range rank -1, and the three severities rank 0, 1 and 2. (done 2026-12-22; issue #344)
+- [x] **7.153** test(severity): pin `UnmarshalJSON` boundary behaviour at `internal/model/severity.go:53`. S. Deps: none. Done when: `internal/model/severity_boundary_test.go` asserts empty, null, numeric, differently cased and unknown inputs are rejected without changing the value, and the three names parse. (done 2026-12-22; issue #345)
 
 ## 6. Dependency map (critical path)
 
@@ -432,6 +436,7 @@ Newest first. One row per merged change.
 | 2026-12-19 | Task 7.130 (closing #217): `scripts/sync_readme.py` formats every badge through a new `render_badge`, and `scripts/test_badge_json.py` pins its bytes, key set and `schemaVersion`. Badge values are unchanged. | 7.130 |
 | 2026-12-19 | Tasks 7.138 to 7.141 (close #310, #311, #312, #313): added `cmd/stellar-gauge/format_test.go` pinning `formatRejection` and `cmd/stellar-gauge/main_test.go` pinning `main`, `runCLI` and `usage` at their boundaries and representative inputs. No production code changed; the generator gained the four matching backlog rows. | 7.138, 7.139, 7.140, 7.141 |
 | 2026-12-19 | Tasks 7.142 to 7.145 (closing #326, #327, #328, #329): added `internal/model/account_test.go` pinning boundary and representative behaviour of `Thresholds.Equal`, `validThreshold`, `Flags.Valid` and `Flags.Equal`. No production code changed; the generator gained four matching backlog rows. | 7.142, 7.143, 7.144, 7.145 |
+| 2026-12-22 | Tasks 7.150 to 7.153 (closing #342, #343, #344, #345): `internal/model/severity_boundary_test.go` calls `String`, `MarshalJSON`, `rank` and `UnmarshalJSON` at their boundaries, pinning what the code does: an undefined severity reads `unknown`, ranks -1 and is refused by both JSON directions. No production code changed; the generator gained the four matching backlog rows. | 7.150, 7.151, 7.152, 7.153 |
 | 2026-12-19 | Tasks 7.146 to 7.149 (closing #314, #315, #316, #317): `cmd/stellar-gauge/main_test.go` calls `parseFailOn`, `parseConcurrency`, `validFormat` and `reportError` directly at their boundaries, so a regression fails a focused test. No production code changed; the generator gained the four matching backlog rows. | 7.146, 7.147, 7.148, 7.149 |
 | 2026-12-18 | Tasks 7.126 to 7.129 (closing #365, #367, #368, #370): `internal/policy/validate_test.go` calls `validEndpoint`, `Account.validate`, `validRole` and `validHomeDomain` directly at their boundaries, so a regression fails a focused test rather than only a loader path. No production code changed; the generator gained the four matching backlog rows. | 7.126, 7.127, 7.128, 7.129 |
 | 2026-12-18 | Tasks 7.123 to 7.125 (close #369, close #371, close #372): added `internal/policy/validate_test.go` pinning boundary behaviour of `validSignerKey`, `validHostRune` and `Acceptance.validate` across valid and rejected inputs. No production code changed. | 7.123, 7.124, 7.125 |
