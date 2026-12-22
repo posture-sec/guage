@@ -142,6 +142,17 @@ func TestSeverityString(t *testing.T) {
 			}
 		})
 	}
+
+	// An undefined value reads "unknown", never an empty string and never a
+	// defined name; the display name differs from the document, which refuses it.
+	t.Run("boundary", func(t *testing.T) {
+		t.Parallel()
+		for _, s := range []model.Severity{-1, 3, 99} {
+			if got := s.String(); got != "unknown" {
+				t.Errorf("Severity(%d).String() = %q, want %q", int(s), got, "unknown")
+			}
+		}
+	})
 }
 
 func TestNewFindingFingerprint(t *testing.T) {
