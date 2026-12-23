@@ -10,7 +10,63 @@ import (
 	"testing"
 
 	"github.com/posture-sec/guage/internal/model"
+	"github.com/posture-sec/guage/internal/source"
 )
+
+func TestSnapshotCommandBoundaryAndRepresentative(t *testing.T) {
+	t.Parallel()
+
+	t.Run("help is a passing boundary", func(t *testing.T) {
+		t.Parallel()
+		var stdout, stderr bytes.Buffer
+		code := snapshotCommand([]string{"-h"}, &stdout, &stderr, deps{})
+		if code != int(model.ExitPass) {
+			t.Fatalf("snapshotCommand(-h) = %d, want %d (stderr %q)", code, model.ExitPass, stderr.String())
+		}
+		if stdout.Len() != 0 {
+			t.Errorf("snapshotCommand(-h) stdout = %q, want empty", stdout.String())
+		}
+		if !strings.Contains(stderr.String(), "usage: stellar-gauge snapshot") {
+			t.Errorf("snapshotCommand(-h) stderr = %q, want snapshot usage", stderr.String())
+		}
+	})
+
+	t.Run("writes a representative offline baseline", func(t *testing.T) {
+		t.Parallel()
+		configPath := writePolicy(t, policyFor("https://horizon.example"))
+		baselinePath := filepath.Join(t.TempDir(), "baseline.json")
+		d := offlineDeps(nil)
+		d.newSource = func(string) (source.Source, error) { return completedSource{}, nil }
+
+		var stdout, stderr bytes.Buffer
+		code := snapshotCommand(
+			[]string{"--config", configPath, "--out", baselinePath},
+			&stdout,
+			&stderr,
+			d,
+		)
+		if code != int(model.ExitPass) {
+			t.Fatalf("snapshotCommand(representative) = %d, want %d (stderr %q)", code, model.ExitPass, stderr.String())
+		}
+		if !strings.Contains(stdout.String(), "recorded baseline for 1 account(s)") {
+			t.Errorf("snapshotCommand stdout = %q, want baseline confirmation", stdout.String())
+		}
+		if stderr.Len() != 0 {
+			t.Errorf("snapshotCommand stderr = %q, want empty", stderr.String())
+		}
+		data, err := os.ReadFile(baselinePath)
+		if err != nil {
+			t.Fatalf("reading baseline: %v", err)
+		}
+		var baseline model.Baseline
+		if err := json.Unmarshal(data, &baseline); err != nil {
+			t.Fatalf("decoding baseline: %v", err)
+		}
+		if len(baseline.Accounts) != 1 || baseline.Accounts[0].ID != accountOne {
+			t.Fatalf("baseline accounts = %+v, want account %s", baseline.Accounts, accountOne)
+		}
+	})
+}
 
 func TestCLISnapshotAndDiff(t *testing.T) {
 	srv := startEndpoint(t, endpoint{})

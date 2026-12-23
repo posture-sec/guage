@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-23T09:58Z (bump actions-weekly group)
+Last updated: 2026-12-23T10:34Z (tasks 7.175 to 7.178)
 Roadmap version: 3
 
 This file is the single source of truth for remaining work. It is read before every task and updated after every change.
@@ -40,7 +40,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 170 | 174 | 97% |
+| 7 (backlog) | Backlog | 174 | 178 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -401,6 +401,10 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.172** test(sep1): parse typed identity fields and sanitize every kept string (issue #155). S. Deps: 3.5. Done when: `internal/sep1/fields_test.go` feeds each of `NETWORK_PASSPHRASE`, `SIGNING_KEY`, `HORIZON_URL` and `VERSION` as a table, an inline table and an array and asserts `StepParse`, no identity kept and a detail that does not repeat the body; it asserts `VERSION = "1.0\u200d"` and `SIGNING_KEY = "abc\u200b"` return `StepOK` with exactly `1.0` and `abc`, with every recognised pointer non-nil; a build where `clean` returns its input fails it; it runs as the `FieldTypes` subtest of `TestParseRejectsAnIdentityKeyOfTheWrongType` so the generated test count is unchanged; `go test ./internal/sep1 -run TestParseRejectsAnIdentityKeyOfTheWrongType/FieldTypes -race -count=1` passes. (done 2026-12-22; issue #155)
 - [x] **7.173** security(sep1): block a rebinding resolver at dial time (issue #156). M. Deps: 3.5. Done when: `internal/sep1/rebind_test.go` defines a resolver that answers `93.184.216.34` on the first lookup of a name and `10.0.0.5` on the second; a `Fetch` through a relative redirect resolves the name twice, ends at `StepGuard`, the dial record holds only the public address once, and a listener standing in for the private host accepts no connection; `Detail` equals `blockedError.explain` and names the class and no address; a build that skips the classification or reuses the first resolution fails it; it runs as the `RebindingResolver` subtest of `TestFetchBlocksWhenAnyAnswerIsBlocked` so the generated test count is unchanged; `go test ./internal/sep1 -run TestFetchBlocksWhenAnyAnswerIsBlocked/RebindingResolver -race -count=1` passes. (done 2026-12-22; issue #156)
 - [x] **7.174** fix(ci): sync_readme.py --check names the target that is stale (issue #216). S. Deps: 5.9. Done when: `sync()` in `scripts/sync_readme.py` collects stale targets with what differs instead of latching a boolean; `--check` prints one `sync_readme: stale: <path>: <what differs>` line per target (`badge JSON differs`, `badge JSON is missing` or `metrics block differs`) before the `Run:` line and still exits 1; a clean tree prints nothing and exits 0 and a write run produces the same files as before; `scripts/test_sync_readme_check.py` copies the script into a temp tree, generates once and perturbs one target at a time, asserting the badge case names `site/data/badge-tests.json`, the README case names `README.md` and both-stale prints two lines and exits 1; the test fails against the previous script; `python3 scripts/test_sync_readme_check.py` passes. Issue #216 asked for ID 7.46, which `main` already uses, so this row takes the next free ID in Phase 7. (done 2026-12-22; issue #216)
+- [x] **7.175** test(account): pin `Valid` boundary behaviour at `internal/model/account.go:16` (issue #325). S. Deps: none. Done when: `internal/model/account_thresholds_test.go` directly calls `Thresholds.Valid` for below-range boundary values and representative in-range values, and the test fails if the contract changes. The existing table now names this boundary and representative coverage explicitly. (done 2026-12-23; issue #325)
+- [x] **7.176** test(snapshot): pin `snapshotCommand` boundary behaviour at `cmd/stellar-gauge/snapshot.go:17` (issue #324). S. Deps: none. Done when: `cmd/stellar-gauge/cli_snapshot_diff_test.go` directly calls `snapshotCommand` with `-h` and a policy-backed snapshot using an injected offline source, asserting pass exit codes, usage/report output and the written baseline. (done 2026-12-23; issue #324)
+- [x] **7.177** test(main): pin `render` boundary behaviour at `cmd/stellar-gauge/main.go:162` (issue #323). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` directly calls `render` for a passing boundary report and a representative finding report, asserting the output format and returned exit code. (done 2026-12-23; issue #323)
+- [x] **7.178** test(main): pin `usageError` boundary behaviour at `cmd/stellar-gauge/main.go:157` (issue #322). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` directly calls `usageError` with an empty boundary message and a representative message, asserting `ExitUsage` and exact stderr. An empty usage message remains an error and correctly returns exit code 2, not 0. (done 2026-12-23; issue #322)
 
 ## 6. Dependency map (critical path)
 
@@ -452,7 +456,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
-| 2026-12-23T09:58Z | Bump the actions-weekly group: workflow action versions updated by Dependabot. | none |
+| 2026-12-23 | Tasks 7.175 to 7.178 (closing #325, #324, #323 and #322): named the existing `Thresholds.Valid` contract test and added direct boundary/representative tests for `snapshotCommand`, `render` and `usageError`. `usageError` remains a usage failure (exit 2), including for an empty message, rather than the erroneous exit 0 stated in #322. No production code changed; the generator gained matching backlog rows. | 7.175, 7.176, 7.177, 7.178 |
 | 2026-12-22 | Tasks 7.171 to 7.174 (closing #154, #155, #156, #216): `internal/sep1` gains an IDN refusal table, typed-field and zero-width parse cases and a rebinding-resolver test (all as subtests of existing tests, so the generated test count is unchanged), and `scripts/sync_readme.py --check` now names each stale target on its own line, with `scripts/test_sync_readme_check.py` covering it. No production Go code changed; `HomeDomain` keeps a printable non-ASCII name on purpose so the report can flag it as IDN. The generator gained four backlog rows. | 7.171, 7.172, 7.173, 7.174 |
 | 2026-12-22 | Task 7.133 (closing #224): `internal/run/golden_pairs_test.go` asserts every scenario, coordinator scenario and the report sample has its text, JSON and markdown golden, so a lost half fails by name. No golden content changed. | 7.133 |
 | 2026-12-22 | Tasks 7.168 to 7.170 (closing #334, #339, #341): `internal/model` gains focused boundary tests for `AccountFacts.Validate`, `normalize` and `Severity.Valid`, so a regression in any of them fails a test that names it. The existing tests already covered parts of each; the new ones add the edges (one below and one above the severity range, whitespace-only and format-only input, nil and zero blocks) and, for `Valid`, tie the range to `String`. No production code changed; the generator gained the three matching backlog rows. | 7.168, 7.169, 7.170 |

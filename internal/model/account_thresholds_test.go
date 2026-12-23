@@ -6,7 +6,7 @@ import (
 	"github.com/posture-sec/guage/internal/model"
 )
 
-func TestThresholdsValid(t *testing.T) {
+func TestThresholdsValidBoundaryAndRepresentative(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {
 		name string

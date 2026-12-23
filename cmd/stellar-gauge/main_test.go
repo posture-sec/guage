@@ -304,6 +304,73 @@ func TestUsageRepresentative(t *testing.T) {
 	}
 }
 
+func TestRenderBoundaryAndRepresentative(t *testing.T) {
+	t.Parallel()
+
+	t.Run("passing report", func(t *testing.T) {
+		t.Parallel()
+		var stdout, stderr bytes.Buffer
+		result := model.Report{ToolVersion: version, ExitCode: model.ExitPass}
+		if got := render(&stdout, &stderr, result, "text"); got != int(model.ExitPass) {
+			t.Fatalf("render(empty report) = %d, want %d", got, model.ExitPass)
+		}
+		if !strings.Contains(stdout.String(), "exit code: 0") {
+			t.Errorf("render output = %q, want exit code 0", stdout.String())
+		}
+		if stderr.Len() != 0 {
+			t.Errorf("render stderr = %q, want empty", stderr.String())
+		}
+	})
+
+	t.Run("finding report", func(t *testing.T) {
+		t.Parallel()
+		var stdout, stderr bytes.Buffer
+		finding := model.NewFinding("acct-missing", model.SevHigh, accountMissing, "account missing", "")
+		result := model.Report{
+			ToolVersion: version,
+			Accounts: []model.AccountReport{{
+				Snapshot: model.AccountSnapshot{ID: accountMissing},
+				Findings: []model.Finding{finding},
+			}},
+			ExitCode: model.ExitFindings,
+		}
+		if got := render(&stdout, &stderr, result, "json"); got != int(model.ExitFindings) {
+			t.Fatalf("render(finding report) = %d, want %d", got, model.ExitFindings)
+		}
+		if !strings.Contains(stdout.String(), `"exit_code": 1`) ||
+			!strings.Contains(stdout.String(), `"rule_id": "acct-missing"`) {
+			t.Errorf("render JSON = %q, want finding and exit code 1", stdout.String())
+		}
+		if stderr.Len() != 0 {
+			t.Errorf("render stderr = %q, want empty", stderr.String())
+		}
+	})
+}
+
+func TestUsageErrorBoundaryAndRepresentative(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name       string
+		message    string
+		wantOutput string
+	}{
+		{name: "empty message", wantOutput: "stellar-gauge: \n"},
+		{name: "representative message", message: "--network is required", wantOutput: "stellar-gauge: --network is required\n"},
+	} {
+		tc := tc
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			var stderr bytes.Buffer
+			if got := usageError(&stderr, tc.message); got != int(model.ExitUsage) {
+				t.Fatalf("usageError(%q) = %d, want %d", tc.message, got, model.ExitUsage)
+			}
+			if stderr.String() != tc.wantOutput {
+				t.Errorf("usageError(%q) wrote %q, want %q", tc.message, stderr.String(), tc.wantOutput)
+			}
+		})
+	}
+}
+
 func TestMainBoundaryAndRepresentative(t *testing.T) {
 	if os.Getenv("GAUGE_TEST_MAIN_HELPER") == "1" {
 		os.Args = []string{"stellar-gauge"}
