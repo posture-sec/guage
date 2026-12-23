@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-22T19:30Z (tasks 7.171 to 7.174)
+Last updated: 2026-12-23T09:58Z (bump actions-weekly group)
 Roadmap version: 3
 
 This file is the single source of truth for remaining work. It is read before every task and updated after every change.
@@ -452,6 +452,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-23T09:58Z | Bump the actions-weekly group: workflow action versions updated by Dependabot. | none |
 | 2026-12-22 | Tasks 7.171 to 7.174 (closing #154, #155, #156, #216): `internal/sep1` gains an IDN refusal table, typed-field and zero-width parse cases and a rebinding-resolver test (all as subtests of existing tests, so the generated test count is unchanged), and `scripts/sync_readme.py --check` now names each stale target on its own line, with `scripts/test_sync_readme_check.py` covering it. No production Go code changed; `HomeDomain` keeps a printable non-ASCII name on purpose so the report can flag it as IDN. The generator gained four backlog rows. | 7.171, 7.172, 7.173, 7.174 |
 | 2026-12-22 | Task 7.133 (closing #224): `internal/run/golden_pairs_test.go` asserts every scenario, coordinator scenario and the report sample has its text, JSON and markdown golden, so a lost half fails by name. No golden content changed. | 7.133 |
 | 2026-12-22 | Tasks 7.168 to 7.170 (closing #334, #339, #341): `internal/model` gains focused boundary tests for `AccountFacts.Validate`, `normalize` and `Severity.Valid`, so a regression in any of them fails a test that names it. The existing tests already covered parts of each; the new ones add the edges (one below and one above the severity range, whitespace-only and format-only input, nil and zero blocks) and, for `Valid`, tie the range to `String`. No production code changed; the generator gained the three matching backlog rows. | 7.168, 7.169, 7.170 |
