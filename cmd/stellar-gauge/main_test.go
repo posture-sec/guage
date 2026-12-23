@@ -124,6 +124,82 @@ func testReportErrorBoundary(t *testing.T) {
 	}
 }
 
+func testStringListStringBoundaryAndRepresentative(t *testing.T) {
+	cases := []struct {
+		name  string
+		input stringList
+		want  string
+	}{
+		{name: "empty", input: nil, want: ""},
+		{name: "multiple values", input: stringList{"one", "two"}, want: "one,two"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := tc.input.String(); got != tc.want {
+				t.Fatalf("String() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func testStringListSetBoundaryAndRepresentative(t *testing.T) {
+	cases := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "empty", input: "", want: ""},
+		{name: "representative", input: "endpoint", want: "endpoint"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var got stringList
+			if err := got.Set(tc.input); err != nil {
+				t.Fatalf("Set(%q) error = %v, want nil", tc.input, err)
+			}
+			if len(got) != 1 || got[0] != tc.want {
+				t.Fatalf("Set(%q) produced %#v, want [%q]", tc.input, got, tc.want)
+			}
+		})
+	}
+}
+
+func testStringListLenBoundaryAndRepresentative(t *testing.T) {
+	cases := []struct {
+		name  string
+		input stringList
+		want  int
+	}{
+		{name: "empty", input: nil, want: 0},
+		{name: "multiple values", input: stringList{"one", "two"}, want: 2},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := tc.input.Len(); got != tc.want {
+				t.Fatalf("Len() = %d, want %d", got, tc.want)
+			}
+		})
+	}
+}
+
+func testNewFlagSetBoundaryAndRepresentative(t *testing.T) {
+	var boundaryOutput bytes.Buffer
+	if got := newFlagSet("", &boundaryOutput, ""); got == nil {
+		t.Fatal("newFlagSet with empty inputs returned nil")
+	}
+
+	var stderr bytes.Buffer
+	fs := newFlagSet("gauge", &stderr, "usage: gauge [options]")
+	fs.String("config", "gauge.toml", "policy file")
+	fs.Usage()
+	if !strings.HasPrefix(stderr.String(), "usage: gauge [options]\n") {
+		t.Fatalf("Usage() output = %q, want usage line first", stderr.String())
+	}
+	if !strings.Contains(stderr.String(), "-config") {
+		t.Fatalf("Usage() output = %q, want registered flag", stderr.String())
+	}
+}
+
 func TestRunCLIBoundary(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	code := runCLI(nil, &stdout, &stderr, deps{})
@@ -139,6 +215,11 @@ func TestRunCLIBoundary(t *testing.T) {
 }
 
 func TestRunCLIRepresentative(t *testing.T) {
+	t.Run("stringList.String", testStringListStringBoundaryAndRepresentative)
+	t.Run("stringList.Set", testStringListSetBoundaryAndRepresentative)
+	t.Run("stringList.Len", testStringListLenBoundaryAndRepresentative)
+	t.Run("newFlagSet", testNewFlagSetBoundaryAndRepresentative)
+
 	cases := []struct {
 		name       string
 		args       []string

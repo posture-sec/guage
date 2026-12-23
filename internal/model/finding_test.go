@@ -54,6 +54,8 @@ func TestNewFindingBoundary(t *testing.T) {
 			t.Fatalf("Fingerprint = %q, want %q", got.Fingerprint, want)
 		}
 	})
+	t.Run("TestNormalizeBoundary", testNormalizeBoundary)
+	t.Run("TestNormalizeIdempotentAtTheBoundary", testNormalizeIdempotentAtTheBoundary)
 }
 
 func TestSortFindingsBoundary(t *testing.T) {

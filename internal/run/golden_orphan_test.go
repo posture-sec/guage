@@ -48,6 +48,7 @@ func TestEveryGoldenHasAScenario(t *testing.T) {
 	if len(orphans) > 0 {
 		t.Fatalf("golden basenames with no matching scenario: %s", strings.Join(orphans, ", "))
 	}
+	t.Run("TestGoldenPairsAreComplete", testGoldenPairsAreComplete)
 }
 
 func scenarioNames() []string {

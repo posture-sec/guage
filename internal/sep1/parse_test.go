@@ -136,6 +136,7 @@ func TestParseRejectsAnIdentityKeyOfTheWrongType(t *testing.T) {
 	if step != StepParse || strings.Contains(detail, "unterminated") {
 		t.Fatalf("detail = %q, want a generic parse failure that does not repeat the body", detail)
 	}
+	t.Run("FieldTypes", testParseIdentityFieldTypes)
 }
 
 func TestParseSanitizesTheValuesItKeeps(t *testing.T) {

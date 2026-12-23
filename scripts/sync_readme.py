@@ -98,7 +98,12 @@ def sync(*, check: bool = False) -> bool:
         ),
     }
 
-    stale = False
+    # Each stale target is recorded with what differs, so --check can name it
+    # instead of reporting one undifferentiated flag.
+    stale: list[tuple[str, str]] = []
+
+    def relative(path: Path) -> str:
+        return path.relative_to(REPO_ROOT).as_posix()
 
     # Check/write badge JSONs
     for path, data in badges.items():
@@ -106,11 +111,11 @@ def sync(*, check: bool = False) -> bool:
         if path.exists():
             current = path.read_text(encoding="utf-8")
             if current != rendered:
-                stale = True
+                stale.append((relative(path), "badge JSON differs"))
                 if not check:
                     path.write_text(rendered, encoding="utf-8")
         else:
-            stale = True
+            stale.append((relative(path), "badge JSON is missing"))
             if not check:
                 path.write_text(rendered, encoding="utf-8")
 
@@ -123,16 +128,14 @@ def sync(*, check: bool = False) -> bool:
             new_table = generate_metrics_table(test_count, rule_count)
             updated = f"{before}{new_table}{after}"
             if updated != content:
-                stale = True
+                stale.append((relative(README_PATH), "metrics block differs"))
                 if not check:
                     README_PATH.write_text(updated, encoding="utf-8")
 
     if check and stale:
-        print(
-            "sync_readme: README metrics or badge data are stale. "
-            "Run: python3 scripts/sync_readme.py",
-            file=sys.stderr,
-        )
+        for target, difference in stale:
+            print(f"sync_readme: stale: {target}: {difference}", file=sys.stderr)
+        print("sync_readme: Run: python3 scripts/sync_readme.py", file=sys.stderr)
         return False
 
     return True

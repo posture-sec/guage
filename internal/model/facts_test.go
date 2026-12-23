@@ -47,4 +47,6 @@ func TestIdentityFactsValidateBoundary(t *testing.T) {
 			}
 		})
 	}
+	t.Run("TestAccountFactsValidateBoundary", testAccountFactsValidateBoundary)
+	t.Run("TestAccountFactsValidateDoesNotModifyTheBlock", testAccountFactsValidateDoesNotModifyTheBlock)
 }

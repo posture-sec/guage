@@ -235,6 +235,32 @@ backlog() {
     '7.147	type: test	area: model	test(main): pin parseConcurrency boundary behaviour' \
     '7.148	type: test	area: model	test(main): pin validFormat boundary behaviour' \
     '7.149	type: test	area: model	test(main): pin reportError boundary behaviour' \
+    '7.150	type: test	area: model	test(severity): pin String boundary behaviour at internal/model/severity.go:22' \
+    '7.151	type: test	area: model	test(severity): pin MarshalJSON boundary behaviour at internal/model/severity.go:38' \
+    '7.152	type: test	area: model	test(severity): pin rank boundary behaviour at internal/model/severity.go:45' \
+    '7.153	type: test	area: model	test(severity): pin UnmarshalJSON boundary behaviour at internal/model/severity.go:53' \
+    '7.154	type: test	area: model	test(main): pin String boundary behaviour at cmd/stellar-gauge/main.go:138' \
+    '7.155	type: test	area: model	test(main): pin Set boundary behaviour at cmd/stellar-gauge/main.go:140' \
+    '7.156	type: test	area: model	test(main): pin Len boundary behaviour at cmd/stellar-gauge/main.go:145' \
+    '7.157	type: test	area: model	test(main): pin newFlagSet boundary behaviour at cmd/stellar-gauge/main.go:147' \
+    '7.158	type: test	area: policy	test(decode): pin unknownKeys boundary behaviour at internal/policy/decode.go:54' \
+    '7.159	type: test	area: model	test(role): pin IsValid boundary behaviour at internal/model/role.go:17' \
+    '7.160	type: test	area: model	test(audit): pin auditCommand boundary behaviour at cmd/stellar-gauge/audit.go:15' \
+    '7.161	type: test	area: model	test(check): pin checkCommand boundary behaviour at cmd/stellar-gauge/check.go:15' \
+    '7.162	type: test	area: model	test(check): pin validateAccountArgs boundary behaviour at cmd/stellar-gauge/check.go:82' \
+    '7.163	type: test	area: model	test(diff): pin diffCommand boundary behaviour at cmd/stellar-gauge/diff.go:18' \
+    '7.164	type: test	area: policy	test(policy): pin Date.Valid boundary behaviour at internal/policy/accept.go:23' \
+    '7.165	type: test	area: policy	test(policy): pin Date.Expired boundary behaviour at internal/policy/accept.go:33' \
+    '7.166	type: test	area: policy	test(policy): pin ExpectedPassphrase boundary behaviour at internal/policy/accept.go:43' \
+    '7.167	type: test	area: policy	test(policy): pin Load boundary behaviour at internal/policy/decode.go:21' \
+    '7.168	type: test	area: model	test(facts): pin Validate boundary behaviour at internal/model/facts.go:58' \
+    '7.169	type: test	area: model	test(finding): pin normalize boundary behaviour at internal/model/finding.go:68' \
+    '7.170	type: test	area: model	test(severity): pin Valid boundary behaviour at internal/model/severity.go:17' \
+    '7.133	type: test	area: run	test(run): every Horizon fixture has a text and a JSON golden pair' \
+    '7.171	type: test	area: sep1	test(sep1): refuse non-ASCII home domains without echoing the name' \
+    '7.172	type: test	area: sep1	test(sep1): parse typed identity fields and sanitize every kept string' \
+    '7.173	type: security	area: sep1	security(sep1): block a rebinding resolver at dial time' \
+    '7.174	type: bug	area: ci	fix(ci): sync_readme.py --check names the target that is stale' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \

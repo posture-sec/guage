@@ -126,6 +126,8 @@ func TestDateValid(t *testing.T) {
 			t.Errorf("Date(%q).Valid() = %v, want %v", tc.date, got, tc.want)
 		}
 	}
+	t.Run("TestDateValidBoundary", testDateValidBoundary)
+	t.Run("TestExpectedPassphraseBoundary", testExpectedPassphraseBoundary)
 }
 
 // The named day is the last day the acceptance holds and the cutover is midnight
@@ -154,6 +156,7 @@ func TestDateExpired(t *testing.T) {
 			}
 		})
 	}
+	t.Run("TestDateExpiredBoundary", testDateExpiredBoundary)
 }
 
 // An acceptance may name the network it holds for. The value is validated with the

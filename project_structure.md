@@ -29,9 +29,12 @@ guage/
   cmd/stellar-gauge/
     main.go                               # dispatch, exit-code mapping, report rendering and the deps seam (2.9, 3.5)
     {check,audit,version}.go              # P0 commands: flags, account validation, policy load (2.9)
+    audit_test.go                         # auditCommand boundary and representative tests (7.150)
+    check_test.go                         # checkCommand and validateAccountArgs boundary tests (7.151, 7.152)
     cli_test.go                           # in-process CLI tests: check, audit, JSON output, failure modes
     concurrency_flag_test.go              # check concurrency bounds and observed in-flight account reads (7.39)
     coordinator_test.go                   # check and audit end-to-end tests for multisig coordinator rules and facts (5.12)
+    diff_test.go                          # diffCommand boundary and representative tests (7.153)
     endpoint_flag_test.go                 # duplicate endpoint credential redaction (7.83)
     format.go                             # shared format rejection message (7.40)
     format_flag_test.go                   # shared check and audit format rejection (7.40)
@@ -56,6 +59,7 @@ guage/
       coordinator_test.go                 # multisig coordinator entry lookup precedence/aliases and JSON facts (5.12)
       account_test.go                     # HasHomeDomain, coordinator entry, coordinator and alias-key boundaries (7.134 to 7.137)
       severity_bounds_test.go             # valid severities, marshal refusal and invalid-severity sort order
+      export_test.go                      # exposes the unexported Severity.rank to the external tests (7.152)
     strkey/
       {address,checksum,seed}.go           # SEP-23 classify, CRC16 and seed detection (2.2)
       {address_test,fuzz_test}.go          # SEP-23 vectors, shape and sentinel tests; FuzzClassify
@@ -100,7 +104,7 @@ guage/
       compare_test.go                     # every compared field, order and run metadata ignored, existence, no values (5.1)
     sep1/
       {fetch,guard,parse}.go               # guarded identity acquisition: hostname check, dial-time IP guard, caps (3.5)
-      {fetch_test,guard_test,parse_test,accounts_test,home_domain_test,redirect_test,size_test,retry_test,ip_class_test}.go # SSRF, rebinding, redirect, size, retry, address-class, sanitizer-boundary and parse tests (3.5, 7.48 to 7.50, 7.71 to 7.73)
+      {fetch_test,guard_test,parse_test,accounts_test,home_domain_test,redirect_test,size_test,retry_test,ip_class_test,idn_test,fields_test,rebind_test}.go # SSRF, rebinding, redirect, size, retry, address-class, IDN refusal, typed-field and sanitizer-boundary and parse tests (3.5, 7.48 to 7.50, 7.71 to 7.73, 7.171 to 7.173)
     rules/
       {rules,account,signers,thresholds,flags,identity}.go # registry and pure rule boundaries; identity and signers read the two role expectations 3.4 defines (3.1 to 3.5 done)
       facts.go                            # rules.Facts: the observations of one context, in the same pure shape as a rule and returning no finding (3.7)

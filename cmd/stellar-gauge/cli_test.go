@@ -170,6 +170,14 @@ func TestDispatch(t *testing.T) {
 	t.Run("parseConcurrency boundary", testParseConcurrencyBoundary)
 	t.Run("validFormat boundary", testValidFormatBoundary)
 	t.Run("reportError boundary", testReportErrorBoundary)
+	t.Run("auditCommand boundary", testAuditCommandBoundary)
+	t.Run("auditCommand representative", testAuditCommandRepresentative)
+	t.Run("checkCommand boundary", testCheckCommandBoundary)
+	t.Run("checkCommand representative", testCheckCommandRepresentative)
+	t.Run("validateAccountArgs boundary", testValidateAccountArgsBoundary)
+	t.Run("validateAccountArgs representative", testValidateAccountArgsRepresentative)
+	t.Run("diffCommand boundary", testDiffCommandBoundary)
+	t.Run("diffCommand representative", testDiffCommandRepresentative)
 }
 
 func TestCheckRejectsBadArguments(t *testing.T) {

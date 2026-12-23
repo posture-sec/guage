@@ -217,6 +217,7 @@ func TestFetchBlocksWhenAnyAnswerIsBlocked(t *testing.T) {
 	if rec.count() != 0 {
 		t.Fatalf("dial addresses = %v, want no dial at all", rec.addresses())
 	}
+	t.Run("RebindingResolver", testRebindingResolverIsBlockedAtDialTime)
 }
 
 func TestFetchValidatesEachRedirectTarget(t *testing.T) {
@@ -522,6 +523,7 @@ func TestFetchBadHostnameIsRefusedBeforeDNS(t *testing.T) {
 			}
 		})
 	}
+	t.Run("IDNRefusal", testIDNRefusal)
 }
 
 func TestFetchResolvesNothingOnDNSError(t *testing.T) {
